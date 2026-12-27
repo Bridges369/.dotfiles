@@ -53,9 +53,18 @@ local function iniciar_lsp(reiniciar)
     return false
   end
   if reiniciar then vim.lsp.enable(nome_lsp, false) end
+  local motor = clangd
+  local esp = vim.lsp.config.esp_clangd
+  if placa:match("^esp32:esp32:") and esp and type(esp.cmd) == "table" and existe(esp.cmd[1]) then
+    motor = esp.cmd[1]
+  end
   vim.lsp.config(nome_lsp, {
-    cmd = { server, "-cli", cli, "-cli-config", config, "-clangd", clangd, "-fqbn", placa },
+    cmd = { server, "-cli", cli, "-cli-config", config, "-clangd", motor, "-fqbn", placa },
     filetypes = { "arduino" },
+    -- O servidor da IDE fica preso em initialize com o token enviado pelo Nvim 0.13.
+    before_init = function(params)
+      params.workDoneToken = nil
+    end,
     root_dir = function(buf, on_dir)
       local dir = raiz(buf)
       if dir then on_dir(dir) end
@@ -69,6 +78,19 @@ local function iniciar_lsp(reiniciar)
   return true
 end
 iniciar_lsp(false)
+
+-- Priorize as APIs da placa e das bibliotecas. Use palavras do arquivo como reserva.
+local cmp = require("cmp")
+cmp.setup.filetype("arduino", {
+  sources = cmp.config.sources({
+    { name = "nvim_lsp" },
+    { name = "luasnip" },
+    { name = "path" },
+  }, {
+    { name = "buffer" },
+  }),
+})
+require("luasnip").filetype_extend("arduino", { "cpp" })
 
 -- As chamadas usam listas de argumentos. Caminhos e nomes com espaços não passam pelo shell.
 local function consulta(args, callback)
