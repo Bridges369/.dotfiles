@@ -46,4 +46,4 @@ end
 
 vim.opt.shortmess:append "c"
 
-vim.cmd("autocmd BufRead,BufNewFile *.json set filetype=jsonc")
+-- vim.cmd("autocmd BufRead,BufNewFile *.json set filetype=jsonc")

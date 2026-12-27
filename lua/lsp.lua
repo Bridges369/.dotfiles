@@ -1,18 +1,14 @@
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem.snippetSupport = true
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      runtime = { version = "LuaJIT" },
+      diagnostics = { globals = { "vim" } },
+      workspace = {
+        checkThirdParty = false,
+        library = { vim.env.VIMRUNTIME .. "/lua" },
+      },
+    },
+  },
+})
 
-require("lspconfig").lua_ls.setup {}
-require("lspconfig").solargraph.setup {}
-require("lspconfig").jsonls.setup {
-  capabilities = capabilities,
-  filetypes = { "json", "jsonc" },
-}
-
-local group = vim.api.nvim_create_augroup("json_files", {clear = true})
--- JSON
-vim.api.nvim_create_autocmd(
-  { "BufEnter", "BufNew", "BufWinEnter" }, {
-    group = "json_files",
-    pattern = { "*.mcmeta", "*.json" },
-    command = "set filetype=jsonc",
-  })
+vim.filetype.add({ extension = { mcmeta = "jsonc" } })

@@ -1,21 +1,34 @@
-require(pacman)
-library(pacman)
+packages <- c(
+    "dplyr",
+    "GGally",
+    "ggplot2",
+    "ggthemes",
+    "ggvis",
+    "httr",
+    "lubridate",
+    "plotly",
+    "rio",
+    "rmarkdown",
+    "shiny",
+    "stringr",
+    "tidyr",
+    "accelerometry",
+    "bit",
+    "bit64",
+    "base64enc",
+    "curl",
+    "here",
+    "progress",
+    "R.utils",
+    "R.oo",
+    "readxl",
+    "xml2",
+    "xmlparsedata",
+    "xtable"
+)
 
-pacman::p_load(pacman, 
-               dplyr, # a Grammar of Data Manipulation
-               GGally, # 
-               ggplot2, # Create Elegant Data Visualisations Using the Grammar of Graphics
-               ggthemes, #
-               ggvis, #
-               httr, #
-               lubridate, #
-               plotly, #
-               rio, #
-               rmarkdown, # Dynamic Documents for R
-               shiny, #
-               stringr, # Simple, Consistent, Wrappers for Common String Operations
-               tidyr, #
-               accelerometry #
-        )
-
-#.
+for (pkg in packages) {
+    install.packages(
+        pkg, lib = "C:/Program Files/R/R-4.5.0/library"
+    )
+}

@@ -35,10 +35,11 @@ keymap("n", "bn", ":bnext<CR>", opts)
 keymap("n", "bp", ":bprevious<CR>", opts)
 
 -- Tab navigation
-keymap("n", "ta", "tabnew<CR>", opts)
-keymap("n", "td", "tabclose<CR>", opts)
-keymap("n", "tn", ":tabnext<CR>", opts)
-keymap("n", "tp", ":tabprevious<CR>", opts)
+keymap("n", "ta", "<cmd>tabnew<CR>", opts) -- cria uma nova guia
+keymap("n", "td", "<cmd>tabclose<CR>", opts) -- fecha a guia atual
+keymap("n", "tn", ":tabnext<CR>", opts) -- pula para a guia da direita
+keymap("n", "tp", ":tabprevious<CR>", opts)  -- pula para a guia da esquerda
+
 -- keymap("n", "tl", ":tab")
 
 -- Resize window
@@ -59,7 +60,7 @@ keymap("n", "<S-Tab>", "<<", opts)
 keymap("n", "<Tab>", ">>", opts)
 
 -- NvimTree
-keymap("n", "<Leader>t", ":NvimTreeToggle<CR>", opts)
+keymap("n", "<Leader>fe", "<cmd>NvimTreeToggle<CR>", opts)
 
 -- Get a new GUID
 keymap("n", "<Leader>g",
