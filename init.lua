@@ -7,4 +7,4 @@ require("pontes.base")
 require("pontes.visual")
 require("pontes.navegacao")
 require("pontes.edicao")
-
+require("pontes.esp32")

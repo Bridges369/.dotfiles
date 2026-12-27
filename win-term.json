@@ -4,6 +4,10 @@
     "actions":
     [
         {
+            "command": "find",
+            "id": "User.find"
+        },
+        {
             "command":
             {
                 "action": "splitPane",
@@ -11,10 +15,6 @@
                 "splitMode": "duplicate"
             },
             "id": "User.splitPane.A6751878"
-        },
-        {
-            "command": "find",
-            "id": "User.find"
         }
     ],
     "alwaysOnTop": false,
@@ -27,24 +27,24 @@
     "keybindings":
     [
         {
-            "id": null,
-            "keys": "ctrl+shift+space"
-        },
-        {
             "id": "User.splitPane.A6751878",
             "keys": "alt+shift+d"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+space"
         },
         {
             "id": null,
             "keys": "ctrl+n"
         },
         {
-            "id": null,
-            "keys": "ctrl+v"
-        },
-        {
             "id": "User.find",
             "keys": "ctrl+shift+f"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+v"
         },
         {
             "id": null,
@@ -101,12 +101,6 @@
                 "source": "Windows.Terminal.PowershellCore"
             },
             {
-                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
-                "hidden": false,
-                "name": "Azure Cloud Shell",
-                "source": "Windows.Terminal.Azure"
-            },
-            {
                 "guid": "{ce716446-99f4-5f4c-97d3-58e1ac4bf991}",
                 "hidden": false,
                 "name": "Developer Command Prompt for VS 2022",
@@ -141,6 +135,21 @@
                 "hidden": false,
                 "name": "Ubuntu",
                 "source": "Windows.Terminal.Wsl"
+            },
+            {
+                "closeOnExit": "never",
+                "commandline": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoExit -Command \". C:\\Espressif\\tools\\Microsoft.v6.1.1.PowerShell_profile.ps1\"",
+                "guid": "{6892c68d-44c4-451a-9fad-1baba24f3637}",
+                "hidden": false,
+                "name": "Espressif PowerShell",
+                "startingDirectory": "%USERPROFILE%",
+                "unfocusedAppearance": {}
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": false,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
             }
         ]
     },
