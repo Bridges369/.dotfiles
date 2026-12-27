@@ -16,6 +16,18 @@ local baud = 115200
 local nome_lsp = "pontes_arduino"
 local monitor, processo
 
+
+-- Integração com vim-airline
+local atualizar_barra = require("pontes.arduino_airline").iniciar(
+  cli,
+  config,
+  function()
+    return placa, porta
+  end
+)
+
+
+
 local function aviso(msg, nivel)
   vim.notify("Arduino | " .. msg, nivel or vim.log.levels.INFO)
 end
@@ -114,9 +126,15 @@ local function rodar(args, dir, serial, sucesso)
   if serial then vim.cmd("startinsert") end
 end
 
+
+
+
 local function selecionar_porta(depois)
+
   consulta({"board", "list"}, function(data)
+
     local opcoes = {}
+
     for _, item in ipairs(lista(data.detected_ports)) do
       local p = item.port or {}
       if type(p.address) == "string" and p.address:upper():match("^COM%d+$") then
@@ -125,45 +143,64 @@ local function selecionar_porta(depois)
         table.insert(opcoes, {endereco=p.address, nome=p.address .. "  " .. rotulo})
       end
     end
+
     table.insert(opcoes, {nome="Digitar uma porta COM..."})
+
     local function usar(s)
       if not s then return end
       s = vim.trim(s):upper()
       if not s:match("^COM%d+$") then return erro("Informe uma porta como COM19.") end
       porta = s
+      atualizar_barra()
       aviso("Porta " .. porta)
       if depois then depois() end
     end
+
     vim.ui.select(opcoes, {prompt="Porta serial", format_item=function(p) return p.nome end}, function(p)
       if not p then return end
       if p.endereco then usar(p.endereco)
       else vim.ui.input({prompt="Porta COM: ", default=porta or "COM"}, usar) end
     end)
   end)
+
 end
 
+
+
+
 local function escolher_placa()
+
   vim.ui.input({prompt="Procurar placa instalada: ", default="ESP32 Dev Module"}, function(q)
+
     if not q then return end
+
     local args = {"board", "listall"}
+
     if vim.trim(q) ~= "" then table.insert(args, vim.trim(q)) end
     consulta(args, function(data)
+
       local opcoes = {}
+
       for _, b in ipairs(lista(data.boards)) do
         if type(b.fqbn) == "string" then table.insert(opcoes, b) end
       end
+
       if #opcoes == 0 then return erro("Placa não encontrada. Confira o pacote no Gerenciador de Placas da IDE.") end
       vim.ui.select(opcoes, {prompt="Placa da sessão", format_item=function(b)
         return b.name .. "  [" .. b.fqbn .. "]"
       end}, function(b)
+
         if b then
           placa = b.fqbn
+          atualizar_barra(b.name)
           iniciar_lsp(true)
           aviso("Placa " .. placa)
         end
+
       end)
     end)
   end)
+
 end
 
 local function compilar(enviar)

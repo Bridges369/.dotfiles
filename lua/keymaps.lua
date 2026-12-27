@@ -29,7 +29,7 @@ keymap("n", "<C-l>", "<C-w>l", opts)
 
 -- Buffer navigation
 keymap("n", "ba", ":badd new buffer", opts)
-keymap("n", "bd", ":bdelete<CR>", opts)
+keymap("n", "bd", ":buffer # | bdelete #<CR>", opts)
 keymap("n", "bl", ":buffer #<CR>", opts)
 keymap("n", "bn", ":bnext<CR>", opts)
 keymap("n", "bp", ":bprevious<CR>", opts)
