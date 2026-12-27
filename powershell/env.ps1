@@ -1,6 +1,7 @@
 $Env:USERNAME = "Bridges369"
 $TEMP = "C:\Windows\Temp\"
-$OneDrive = $env:OneDrive
+$OneDrive = $env:OneDrie
+
 # ambient
 [System.String]$themes = "$env:UserProfile\AppData\Local\Programs\oh-my-posh\themes"
 [System.String]$nvim_profile = "$env:UserProfile\AppData\Local\nvim\init.vim"
